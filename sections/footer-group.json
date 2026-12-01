@@ -70,7 +70,7 @@
           "type": "contact",
           "settings": {
             "heading": "Contact Us",
-            "body": "<p>Call us at</p><p><a href=\"tel:+918879660312\">+91 88796 60312</a></p><p><a href=\"mailto:customercare@dockers.in\">customercare@dockers.in</a></p><p><strong>Thomas Scott (India) Limited</strong></p><p>Unit 447, Fourth Floor, Kewal Industrial Estate, Senapati Bapat Marg, Lower Parel West, Mumbai, Maharashtra - 400013</p>"
+            "body": "<p>Call us at</p><p><a href=\"tel:+918879660312\">+91 88796 60312</a></p><p><a href=\"https://wa.me/918879660312\" target=\"_blank\">WhatsApp us</a></p><p><a href=\"mailto:customercare@dockers.in\">customercare@dockers.in</a></p><p><strong>Thomas Scott (India) Limited</strong></p><p>Unit 447, Fourth Floor, Kewal Industrial Estate, Senapati Bapat Marg, Lower Parel West, Mumbai, Maharashtra - 400013</p>"
           }
         }
       },
