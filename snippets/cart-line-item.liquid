@@ -48,7 +48,7 @@
   <div class="flex items-center justify-between gap-2 w-full">
     <div class="flex flex-1 flex-col gap-1">
       <a href="{{ item.url }}" class="text-sm font-medium leading-tight hover:underline">
-        {{ item.product.title }}
+        {{ item.product.metafields.custom.short_title.value | default: item.product.title }}
       </a>
 
       {%- unless item.variant.title == blank or item.variant.title == 'Default Title' -%}

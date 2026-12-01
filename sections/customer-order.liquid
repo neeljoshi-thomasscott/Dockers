@@ -47,7 +47,7 @@
               {%- endif -%}
               <div class="flex-1">
                 <a href="{{ line_item.product.url }}" class="text-sm font-medium hover:underline">
-                  {{ line_item.title }}
+                  {{ line_item.product.metafields.custom.short_title.value | default: line_item.title }}
                 </a>
                 {%- if line_item.variant.title != 'Default Title' -%}
                   <p class="mt-0.5 text-xs text-muted">{{ line_item.variant.title }}</p>

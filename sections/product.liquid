@@ -291,7 +291,7 @@
 
               <div class="flex flex-col gap-1 md:gap-2.5 md:pt-4 md:pb-4">
                 <div class="flex items-start justify-between gap-2">
-                  <h1 class="font-primary text-pdp-title-mobile text-ink md:text-pdp-title-desktop">{{ product.title }}</h1>
+                  <h1 class="font-primary text-pdp-title-mobile text-ink md:text-pdp-title-desktop">{{ product.metafields.custom.short_title.value | default: product.title }}</h1>
                   <button type="button"  
                     {% comment %} flits support removed thrid party wishlist code from here {% endcomment %}
                     style="display: none;" 

@@ -377,7 +377,7 @@
                       {%- endif -%}
                     </a>
                     <div class="ts-cd__item-info">
-                      <a class="ts-cd__item-title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                      <a class="ts-cd__item-title" href="{{ item.url }}">{{ item.product.metafields.custom.short_title.value | default: item.product.title | escape }}</a>
                       {%- if item.product.has_only_default_variant == false and item.item_components.size == 0 -%}
                         <label class="visually-hidden" for="ts-cd-size-{{ forloop.index }}">Size</label>
                         <span class="ts-cd__select">
