@@ -5208,6 +5208,10 @@ html[data-editorial-split-direction="back"] {
     align-self: flex-start;
   }
 
+  .md\:self-center {
+    align-self: center;
+  }
+
   .md\:self-stretch {
     align-self: stretch;
   }
