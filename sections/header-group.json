@@ -43,18 +43,51 @@
             "banner_cat": "",
             "banner_img": "shopify://shop_images/Menu_1.webp",
             "banner_text": "Shop All",
-            "banner_url": "/collections/men",
+            "banner_url": "/collections/all",
             "banner_cta_pos": "bottom-left"
           }
         },
-        "nav-banner-men-2": {
+        "nav-banner-men-shirts": {
           "type": "nav-banner",
           "settings": {
             "banner_tab": "Men",
-            "banner_cat": "",
-            "banner_img": "shopify://shop_images/Menu_2.webp",
-            "banner_text": "Best Sellers",
-            "banner_url": "/collections/men",
+            "banner_cat": "Shirts",
+            "banner_img": "shopify://shop_images/Category_Card_2.webp",
+            "banner_text": "Shop All",
+            "banner_url": "/collections/men-shirts",
+            "banner_cta_pos": "bottom-left"
+          }
+        },
+        "nav-banner-men-t-shirts": {
+          "type": "nav-banner",
+          "settings": {
+            "banner_tab": "Men",
+            "banner_cat": "T-Shirts",
+            "banner_img": "shopify://shop_images/Category_Card_1.webp",
+            "banner_text": "Shop All",
+            "banner_url": "/collections/men-t-shirts",
+            "banner_cta_pos": "bottom-left"
+          }
+        },
+        "nav-banner-men-trousers": {
+          "type": "nav-banner",
+          "settings": {
+            "banner_tab": "Men",
+            "banner_cat": "Trousers",
+            "banner_img": "shopify://shop_images/Category_Card_3_7aa78e3b-0386-48de-b0b6-83568cab84b4.webp",
+            "banner_text": "Shop All",
+            "banner_url": "/collections/men-trousers",
+            "banner_cta_pos": "bottom-left"
+          }
+        },
+        "nav-banner-men-plus-size": {
+          "type": "nav-banner",
+          "settings": {
+            "banner_tab": "Men",
+            "banner_cat": "Plus Size",
+            "banner_img": "shopify://shop_images/1_8094b212-7e50-421e-9ed1-68708e99dbe4.jpg",
+            "banner_text": "Shop All",
+            "banner_url": "/collections/men-plus-size",
             "banner_cta_pos": "bottom-left"
           }
         }
@@ -62,7 +95,10 @@
       "block_order": [
         "nav-tab-men",
         "nav-banner-men-1",
-        "nav-banner-men-2"
+        "nav-banner-men-shirts",
+        "nav-banner-men-t-shirts",
+        "nav-banner-men-trousers",
+        "nav-banner-men-plus-size"
       ],
       "settings": {
         "header_main_menu": "main-menu",

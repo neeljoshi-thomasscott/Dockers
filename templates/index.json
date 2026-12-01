@@ -54,7 +54,7 @@
         "image_alt": "",
         "cta_position": "middle-left",
         "cta_label": "Shop All",
-        "cta_link": "/collections/men",
+        "cta_link": "/collections/all",
         "eager_load": true,
         "banner_autoplay": true,
         "banner_autoplay_interval": 5,
