@@ -11,6 +11,20 @@
   "type": "footer",
   "name": "Footer",
   "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get the latest news & offers in fashion",
+        "description": "",
+        "background_color": "#F1F1F1",
+        "text_color": "#0F0F0F",
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32,
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "newsletter_consent": "<p>By subscribing, you agree to receive marketing emails from Dockers and accept our <a href=\"/pages/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a>. You can unsubscribe at any time.</p>"
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -88,6 +102,7 @@
     }
   },
   "order": [
+    "newsletter",
     "footer"
   ]
 }

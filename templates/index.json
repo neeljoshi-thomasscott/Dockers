@@ -285,7 +285,6 @@
       "type": "clp-product-row",
       "settings": {
         "heading": "<p>Bestsellers</p>",
-        "heading_alignment": "center",
         "collection": "bestsellers",
         "products_shown": 9,
         "show_view_all": true,
@@ -296,19 +295,6 @@
         "padding_bottom_mobile": 0,
         "padding_top_desktop": 0,
         "padding_bottom_desktop": 0
-      }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "heading": "Get the latest news & offers in fashion",
-        "description": "",
-        "background_color": "#F1F1F1",
-        "text_color": "#0F0F0F",
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 32,
-        "padding_top_desktop": 48,
-        "padding_bottom_desktop": 48
       }
     }
   },
@@ -321,7 +307,6 @@
     "carousel_2",
     "banner_4",
     "carousel_3",
-    "bestsellers",
-    "newsletter"
+    "bestsellers"
   ]
 }
