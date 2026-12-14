@@ -16,22 +16,31 @@
     assign products_shown = 4
   endif
 
-  capture search_relevant
+  capture search_relevant_positions
     render 'search-relevant'
   endcapture
-  assign drawer_results_count = search.results_count
-  if search_relevant contains 'false'
-    assign drawer_results_count = 0
-  endif
+  assign search_relevant_positions = search_relevant_positions | strip | split: ','
+  assign drawer_results_count = search_relevant_positions.size
+  assign drawer_cards_shown = 0
 -%}
 
 <div id="search-drawer-results" data-search-drawer-results-count="{{ drawer_results_count }}">
   {%- if search.performed and drawer_results_count > 0 -%}
-    {%- for result in search.results limit: products_shown -%}
-      {%- if result.object_type == 'product' -%}
+    {%- paginate search.results by 250 -%}
+      {%- for result in search.results -%}
+        {%- liquid
+          assign result_position = forloop.index0 | append: ''
+          unless search_relevant_positions contains result_position
+            continue
+          endunless
+          if drawer_cards_shown >= products_shown
+            break
+          endif
+          assign drawer_cards_shown = drawer_cards_shown | plus: 1
+        -%}
         {%- render 'product-card', card_product: result, view: 'column', aspect_ratio: '2:3', show_discount_label: true, compact: true -%}
-      {%- endif -%}
-    {%- endfor -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
   {%- endif -%}
 </div>
 

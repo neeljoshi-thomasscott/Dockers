@@ -1,9 +1,10 @@
 {%- liquid
   assign search_page_header_empty = false
-  capture search_relevant
+  capture search_relevant_positions
     render 'search-relevant'
   endcapture
-  if search.performed and search.results_count == 0 or search_relevant contains 'false'
+  assign search_relevant_positions = search_relevant_positions | strip | split: ','
+  if search.performed and search_relevant_positions.size == 0
     assign search_page_header_empty = true
   endif
 

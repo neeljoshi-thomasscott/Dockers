@@ -219,7 +219,14 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    currentGrid.append(...newGrid.children);
+    const shownProductIds = new Set(
+      [...currentGrid.querySelectorAll('[data-product-id]')].map(({ dataset }) => dataset.productId),
+    );
+    const newCards = [...newGrid.children].filter((card) => {
+      const productId = card.querySelector('[data-product-id]')?.dataset.productId ?? card.dataset.productId;
+      return !productId || !shownProductIds.has(productId);
+    });
+    currentGrid.append(...newCards);
 
     const newTriggerWrapper = doc.querySelector('[data-collection-load-more]');
     const currentTriggerWrapper = document.querySelector('[data-collection-load-more]');

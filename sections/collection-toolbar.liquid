@@ -34,13 +34,11 @@
 
   if is_search_template
     assign working_filters = search.filters
-    assign working_result_count = search.results_count
-    capture search_relevant
+    capture search_relevant_positions
       render 'search-relevant'
     endcapture
-    if search_relevant contains 'false'
-      assign working_result_count = 0
-    endif
+    assign search_relevant_positions = search_relevant_positions | strip | split: ','
+    assign working_result_count = search_relevant_positions.size
   else
     assign working_filters = collection.filters
     assign working_result_count = collection.products_count
