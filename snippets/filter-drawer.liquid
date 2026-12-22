@@ -55,6 +55,9 @@
     render 'get-url-param', param_name: 'sort_by'
   endcapture
   assign current_sort_param = current_sort_param | strip
+
+  # Lower-cased product tags that the Tags filter shows as the Gender group.
+  assign gender_tag_values = 'men,women' | split: ','
 -%}
 
 <filter-drawer
@@ -106,11 +109,58 @@
 
       <div class="filter-drawer__body flex-1 overflow-y-auto overscroll-contain" data-filter-drawer-body>
         {%- if working_filters.size > 0 -%}
+          {%- assign first_group_rendered = false -%}
           {%- for filter in working_filters -%}
-            {%- assign group_default_open = false -%}
-            {%- if forloop.first -%}
-              {%- assign group_default_open = true -%}
+            {%- comment -%}
+              Gender filter, from either source:
+              - the Search & Discovery "Tags" filter (filter.p.tag): shown as "Gender"
+                with only the Men/Women tags; every other tag is dropped.
+              - a filter on a `gender` metafield: shown as configured.
+              It only helps when the results mix genders, so it is hidden unless at
+              least two values have products. A checked value always counts, so an
+              applied gender filter stays visible and can still be cleared.
+            {%- endcomment -%}
+            {%- liquid
+              assign is_tag_gender_filter = false
+              if filter.param_name == 'filter.p.tag'
+                assign is_tag_gender_filter = true
+              endif
+              assign is_gender_filter = is_tag_gender_filter
+              if filter.param_name contains 'gender'
+                assign is_gender_filter = true
+              endif
+            -%}
+            {%- if is_gender_filter -%}
+              {%- assign gender_values_present = 0 -%}
+              {%- for value in filter.values -%}
+                {%- liquid
+                  assign value_is_gender = true
+                  if is_tag_gender_filter
+                    assign value_key = value.value | downcase | strip
+                    unless gender_tag_values contains value_key
+                      assign value_is_gender = false
+                    endunless
+                  endif
+                -%}
+                {%- if value_is_gender and value.count > 0 or value_is_gender and value.active -%}
+                  {%- assign gender_values_present = gender_values_present | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if gender_values_present < 2 -%}
+                {%- continue -%}
+              {%- endif -%}
             {%- endif -%}
+
+            {%- assign group_title = filter.label -%}
+            {%- if is_tag_gender_filter -%}
+              {%- assign group_title = 'Gender' -%}
+            {%- endif -%}
+
+            {%- assign group_default_open = false -%}
+            {%- unless first_group_rendered -%}
+              {%- assign group_default_open = true -%}
+              {%- assign first_group_rendered = true -%}
+            {%- endunless -%}
 
             {%- capture group_content -%}
               {%- case filter.type -%}
@@ -173,6 +223,10 @@
                 {%- else -%}
                   <ul class="flex flex-col gap-2.5">
                     {%- for value in filter.values -%}
+                      {%- if is_tag_gender_filter -%}
+                        {%- assign value_key = value.value | downcase | strip -%}
+                        {%- unless gender_tag_values contains value_key -%}{%- continue -%}{%- endunless -%}
+                      {%- endif -%}
                       <li>
                         <label class="filter-drawer__option flex h-4 items-center gap-option-row-gap px-drawer-group-pad-x-mobile md:px-drawer-group-pad-x-desktop has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40">
                           <span class="relative flex h-3.5 w-3.5 shrink-0">
@@ -198,7 +252,7 @@
             {%- endcapture -%}
 
             {%- render 'accordion',
-              title: filter.label,
+              title: group_title,
               content: group_content,
               default_open: group_default_open,
               group: 'filter-drawer',
