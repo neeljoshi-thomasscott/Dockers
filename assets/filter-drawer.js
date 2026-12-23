@@ -44,7 +44,12 @@ class FilterDrawer extends HTMLElement {
     this.form?.addEventListener('change', (event) => {
       if (!event.target.matches(FILTER_DRAWER_INPUT_SELECTORS)) return;
 
-      const params = new URLSearchParams(new FormData(this.form));
+      // An untouched price range leaves its hidden inputs empty; they're dropped
+      // so the URL doesn't fill up with "filter.v.price.gte=&filter.v.price.lte=".
+      const params = new URLSearchParams();
+      for (const [name, value] of new FormData(this.form)) {
+        if (value !== '') params.append(name, value);
+      }
       this.dispatchEvent(new CustomEvent('filter:change', { bubbles: true, detail: { params } }));
     });
 

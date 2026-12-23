@@ -51,7 +51,11 @@
   assign category_pill_count = 0
   if category_filter
     for category_value in category_filter.values
-      if category_value.active or category_value.count < working_result_count
+      # A category with no products in the current results (e.g. Women before
+      # its products get a category) would lead to an empty page, so it's skipped.
+      if category_value.active
+        assign category_pill_count = category_pill_count | plus: 1
+      elsif category_value.count > 0 and category_value.count < working_result_count
         assign category_pill_count = category_pill_count | plus: 1
       endif
     endfor
@@ -183,9 +187,14 @@
       --section-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
     "
   >
-    {%- if show_pill_row -%}
-      {%- assign all_pill_label = 'collections.pill_all_label' | t -%}
-      <div class="collection-toolbar__pills flex items-center gap-pill-row-gap-mobile overflow-x-auto overscroll-x-contain touch-pan-x scrollbar-hide md:gap-pill-row-gap-desktop md:touch-auto" data-collection-toolbar-pills>
+    {%- comment -%}
+      The pill row is always output (empty and hidden when there are no pills)
+      so collection-controller.js can show or hide it after an AJAX filter
+      change; it only patches a row that exists on both sides.
+    {%- endcomment -%}
+    <div class="collection-toolbar__pills {% if show_pill_row %}flex{% else %}hidden{% endif %} items-center gap-pill-row-gap-mobile overflow-x-auto overscroll-x-contain touch-pan-x scrollbar-hide md:gap-pill-row-gap-desktop md:touch-auto" data-collection-toolbar-pills>
+      {%- if show_pill_row -%}
+        {%- assign all_pill_label = 'collections.pill_all_label' | t -%}
         {%- if pill_nav_link -%}
           {%- render 'tag-pill', href: collection.url, label: all_pill_label, active: true -%}
           {%- for nav_pill_link in pill_nav_link.links -%}
@@ -195,8 +204,10 @@
         {%- render 'tag-pill', href: all_pill_href, label: all_pill_label, active: all_pill_active -%}
         {%- for value in category_filter.values -%}
           {%- liquid
-            if value.active == false and value.count >= working_result_count
-              continue
+            if value.active == false
+              if value.count == 0 or value.count >= working_result_count
+                continue
+              endif
             endif
 
             assign escaped_value_param = value.value | url_param_escape
@@ -209,8 +220,8 @@
           {%- render 'tag-pill', href: value_href, label: value.label, active: value.active -%}
         {%- endfor -%}
         {%- endif -%}
-      </div>
-    {%- endif -%}
+      {%- endif -%}
+    </div>
 
     <div class="collection-toolbar__controls flex w-full items-center justify-between gap-control-cluster-gap md:w-auto md:justify-start md:ml-auto">
       {%- assign view_toggle_rendered = false -%}

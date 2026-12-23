@@ -146,6 +146,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!currentPillsEl || !newPillsEl) return;
 
     Idiomorph.morph(currentPillsEl, newPillsEl, { morphStyle: 'outerHTML' });
+
+    // The toolbar's mobile min-height depends on whether the pill row shows,
+    // so its classes follow the fresh render too (only the class list, so the
+    // open drawer inside it is left alone).
+    const currentToolbarEl = document.querySelector('section.collection-toolbar');
+    const newToolbarEl = toolbarDoc.querySelector('section.collection-toolbar');
+    if (currentToolbarEl && newToolbarEl) currentToolbarEl.className = newToolbarEl.className;
   };
 
   const setLoadMoreLoadingState = (loading) => {
