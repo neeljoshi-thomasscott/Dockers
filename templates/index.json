@@ -138,12 +138,12 @@
     "banner_3": {
       "type": "collection-banner",
       "settings": {
-        "image": "shopify://shop_images/shop-women-image-1-desktop.png",
-        "mobile_image": "shopify://shop_images/shop-women-image-1-mobile.png",
+        "image": "shopify://shop_images/Women_main-01.webp",
+        "mobile_image": "shopify://shop_images/Women_main_Artboard_2-02.webp",
         "image_alt": "",
         "cta_position": "bottom-left",
         "cta_label": "Shop Women",
-        "cta_link": "/collections/women",
+        "cta_link": "shopify://collections/women",
         "eager_load": false,
         "banner_autoplay": true,
         "banner_autoplay_interval": 5,
@@ -159,37 +159,37 @@
         "card_1": {
           "type": "collection-card",
           "settings": {
-            "image": "shopify://shop_images/women-categories-image-1-desktop.png",
-            "mobile_image": "shopify://shop_images/women-categories-image-1-desktop.png",
-            "label": "Shop Sweater",
-            "link": "/collections/women-sweaters"
+            "image": "shopify://shop_images/Polo.webp",
+            "mobile_image": "shopify://shop_images/Polo.webp",
+            "label": "Shop Polos",
+            "link": "shopify://collections/women-t-shirts-polos"
           }
         },
         "card_2": {
           "type": "collection-card",
           "settings": {
-            "image": "shopify://shop_images/women-categories-image-2-desktop.png",
-            "mobile_image": "shopify://shop_images/women-categories-image-2-desktop.png",
-            "label": "Shop Co-ords",
-            "link": ""
+            "image": "shopify://shop_images/Shirt.webp",
+            "mobile_image": "shopify://shop_images/Shirt.webp",
+            "label": "Shop Shirts",
+            "link": "shopify://collections/women-shirts"
           }
         },
         "card_3": {
           "type": "collection-card",
           "settings": {
-            "image": "shopify://shop_images/women-categories-image-3-mobile.png",
-            "mobile_image": "shopify://shop_images/women-categories-image-3-mobile.png",
-            "label": "Shop Shorts",
-            "link": "/collections/women-shorts"
+            "image": "shopify://shop_images/Tshirt.webp",
+            "mobile_image": "shopify://shop_images/Tshirt.webp",
+            "label": "Shop Tshirts",
+            "link": "shopify://collections/women-t-shirts"
           }
         },
         "card_4": {
           "type": "collection-card",
           "settings": {
-            "image": "shopify://shop_images/women-categories-image-4-desktop.png",
-            "mobile_image": "shopify://shop_images/women-categories-image-4-desktop.png",
-            "label": "Shop Jeans",
-            "link": "/collections/women-jeans"
+            "image": "shopify://shop_images/Trouser.webp",
+            "mobile_image": "shopify://shop_images/Trouser.webp",
+            "label": "Shop Trousers",
+            "link": "shopify://collections/women-trousers"
           }
         }
       },
