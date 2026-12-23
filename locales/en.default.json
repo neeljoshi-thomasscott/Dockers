@@ -1,5 +1,15 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
+    "payment_methods": "Payment methods",
     "typography": "Typography",
     "fonts": "Fonts",
     "primary": "Primary font",
@@ -23,10 +33,20 @@
     "home": "Home",
     "last_updated": "Last Updated:"
   },
+  "contact": {
+    "heading": "Write to us",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number (optional)",
+    "message": "Message",
+    "submit": "Submit",
+    "success": "Thanks for contacting us. We'll get back to you soon.",
+    "error": "Please check the highlighted fields and try again."
+  },
   "404": {
     "title": "Page not found",
     "not_found": "The page you were looking for doesn't exist.",
-    "back_to_shopping": "Back to shopping"
+    "back_to_shopping": "Back to Home"
   },
   "blog": {
     "article_comments": "Comments",
@@ -38,6 +58,7 @@
     "comment_form_title": "Add a comment",
     "read_more": "Read more",
     "no_articles": "No articles found.",
+    "load_more": "Load more stories",
     "comment_posted": "Your comment has been posted successfully.",
     "read_time": "{{ count }} min read",
     "by_author": "By {{ author }}",
@@ -174,6 +195,8 @@
     "filter_max": "Max",
     "clear_all": "Clear all",
     "no_products": "No products found.",
+    "read_more": "Read more",
+    "read_less": "Read less",
     "no_sort_options": "No sort options available.",
     "products_count": {
       "one": "{{ count }} product",
@@ -221,6 +244,7 @@
     "size_guide": "Size Guide",
     "size_guide_subtitle": "All measurements in inches.",
     "size_guide_modal_label": "Size guide",
+    "size_chart_note": "All measurements are of the garment. For best fit, compare with your body measurements.",
     "product_details": "Product Details",
     "buy_now": "Buy Now",
     "add_to_bag": "Add to Bag",
@@ -230,6 +254,8 @@
     "materials_care": "Materials & Care",
     "details": "Details",
     "image_viewer": "Image viewer",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
     "view_image": "View image {{ index }}"
   },
   "gift_card": {

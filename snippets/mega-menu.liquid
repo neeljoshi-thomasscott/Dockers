@@ -100,7 +100,7 @@
                     {%- for link in featured_links -%}
                       <a
                         href="{{ link.url }}"
-                        class="group/link flex items-center gap-2 py-1.5 font-primary text-[14px] font-normal leading-[20px] tracking-[0.02em] uppercase text-ink"
+                        class="group/link flex items-center gap-2 py-1.5 font-primary text-[14px] font-normal leading-[20px] tracking-[0.02em] text-ink"
                       >
                         {{ link.title | escape }}
                         <span class="opacity-0 transition-opacity duration-150 group-hover/link:opacity-100 group-focus-visible/link:opacity-100">
@@ -316,7 +316,7 @@
                   {%- if featured_links.size > 0 -%}
                     <div class="flex flex-col px-5 pt-2 pb-2">
                       {%- for link in featured_links -%}
-                        <a href="{{ link.url }}" class="py-1.5 font-primary text-[14px] font-normal leading-[20px] tracking-[0.02em] uppercase text-ink">
+                        <a href="{{ link.url }}" class="py-1.5 font-primary text-[14px] font-normal leading-[20px] tracking-[0.02em] text-ink">
                           {{ link.title | escape }}
                         </a>
                       {%- endfor -%}

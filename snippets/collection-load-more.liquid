@@ -8,21 +8,22 @@
   viewport, appending the next batch of products in place instead of
   navigating.
 
-  @param {paginate} paginate - Shopify paginate object (required)
+  @param {paginate} [paginate] - Shopify paginate object (required unless next_page_url is given)
+  @param {string} [next_page_url] - Next page URL to use instead of paginate.next.url (search pages its own filtered results)
 {% enddoc %}
 
 {%- liquid
   assign paginate = paginate | default: empty
 
-  unless paginate != empty
+  if paginate == empty and next_page_url == blank
     break
-  endunless
+  endif
 
   # `paginate.next.url` keeps sort_by/filter.* but not reliably `view`, so
   # view is appended only when the URL doesn't already carry it.
   assign current_view_param = template.suffix
 
-  assign next_url = paginate.next.url
+  assign next_url = next_page_url | default: paginate.next.url
   assign next_url_view_param = 'view=' | append: current_view_param
   if current_view_param != blank and next_url contains next_url_view_param
     assign current_view_param = ''
@@ -37,7 +38,7 @@
   endif
 -%}
 
-{%- if paginate.next -%}
+{%- if next_url != blank -%}
   <div class="collection-listing__load-more mt-8 flex justify-center" data-collection-load-more>
     <a
       href="{{ next_url }}"

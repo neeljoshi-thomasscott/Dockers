@@ -48,7 +48,7 @@
       class="truncate font-primary text-style-with-title text-ink after:absolute after:inset-0"
       data-style-with-card-title
     >
-      {{ card_product.title }}
+      {{ card_product.metafields.custom.short_title.value | default: card_product.title }}
     </a>
 
     {%- render 'price-row',

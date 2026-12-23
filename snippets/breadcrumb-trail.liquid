@@ -67,7 +67,7 @@
 
 {%- if product != blank -%}
   <span>/</span>
-  <span aria-current="page">{{ product.title }}</span>
+  <span aria-current="page">{{ product.metafields.custom.short_title.value | default: product.title }}</span>
 {%- endif -%}
 
 {%- if show_structured_data == false -%}

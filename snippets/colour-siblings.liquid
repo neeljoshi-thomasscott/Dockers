@@ -41,7 +41,7 @@
         >
           {%- if sibling_hex != blank -%}
             <span
-              class="relative h-[18px] w-[18px] overflow-hidden{% unless sibling.available %} variant-option--color variant-sold-out{% endunless %}"
+              class="relative h-[18px] w-[18px] overflow-hidden border border-ink-50{% unless sibling.available %} variant-option--color variant-sold-out{% endunless %}"
               style="background-color: {{ sibling_hex | escape }};"
             ></span>
           {%- else -%}

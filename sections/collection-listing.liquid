@@ -71,14 +71,51 @@
   endif
   assign show_no_results_products = false
   if is_search_template
-    assign working_result_count = search.results_count
-    capture search_relevant
+    capture search_relevant_positions
       render 'search-relevant'
     endcapture
+    assign search_relevant_positions = search_relevant_positions | strip | split: ','
+    assign working_result_count = search_relevant_positions.size
+
+    capture search_results_page
+      render 'get-url-param', param_name: 'results_page'
+    endcapture
+    assign search_results_page = search_results_page | strip | times: 1
+    if search_results_page < 1
+      assign search_results_page = 1
+    endif
+    assign search_page_offset = search_results_page | minus: 1 | times: products_per_page
+    assign search_page_positions = search_relevant_positions | slice: search_page_offset, products_per_page
+
+    assign search_next_page_url = ''
+    assign search_shown_count = search_page_offset | plus: products_per_page
+    if search_shown_count < working_result_count
+      capture search_terms_param
+        render 'search-terms-param'
+      endcapture
+      assign search_next_page_url = routes.search_url | append: '?q=' | append: search_terms_param | append: '&type=product'
+      if search.sort_by != blank and search.sort_by != search.default_sort_by
+        assign search_next_page_url = search_next_page_url | append: '&sort_by=' | append: search.sort_by
+      endif
+      for filter in search.filters
+        for filter_value in filter.active_values
+          assign search_filter_value_param = filter_value.value | url_encode
+          assign search_next_page_url = search_next_page_url | append: '&' | append: filter_value.param_name | append: '=' | append: search_filter_value_param
+        endfor
+        if filter.min_value.value != null
+          assign search_next_page_url = search_next_page_url | append: '&' | append: filter.min_value.param_name | append: '=' | append: filter.min_value.value
+        endif
+        if filter.max_value.value != null
+          assign search_next_page_url = search_next_page_url | append: '&' | append: filter.max_value.param_name | append: '=' | append: filter.max_value.value
+        endif
+      endfor
+      assign search_next_results_page = search_results_page | plus: 1
+      assign search_next_page_url = search_next_page_url | append: '&results_page=' | append: search_next_results_page
+    endif
+
     assign search_empty = false
-    if search.performed and search.results_count == 0 or search_relevant contains 'false'
+    if search.performed and working_result_count == 0
       assign search_empty = true
-      assign working_result_count = 0
     endif
     assign no_results_collection = section.settings.no_results_collection
     if search_empty and no_results_collection != blank and no_results_collection.products.size > 0
@@ -161,7 +198,12 @@
     -%}
   {%- elsif is_search_template and search_empty -%}
   {%- elsif is_search_template -%}
-    {% paginate search.results by products_per_page %}
+    {%- comment -%}
+      One 250-result page, of which only this page's slice of the positions
+      that really match the terms (snippets/search-relevant.liquid) is shown.
+      Load-more uses results_page, not page, which would move the 250 window.
+    {%- endcomment -%}
+    {% paginate search.results by 250 %}
       {%- comment -%}
         No empty_state_message here — sections/search-page-header.liquid
         already shows a search-specific "no results for X" message right
@@ -170,13 +212,15 @@
       {%- endcomment -%}
       {%- render 'collection-listing-grid',
         items: search.results,
+        item_positions: search_page_positions,
+        page_number: search_results_page,
+        next_page_url: search_next_page_url,
         view: view,
         image_aspect_ratio: image_aspect_ratio,
         gallery_autoplay: gallery_autoplay,
         gallery_autoplay_interval: gallery_autoplay_interval,
         grid_class_mobile: grid_class_mobile,
-        grid_class_desktop: grid_class_desktop,
-        paginate: paginate
+        grid_class_desktop: grid_class_desktop
       -%}
     {% endpaginate %}
   {%- else -%}

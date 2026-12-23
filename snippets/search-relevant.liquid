@@ -1,56 +1,81 @@
 {% doc %}
   Search Relevant
 
-  Outputs "true" or "false". Shopify's semantic search returns loosely
-  related products (e.g. "jeans" → shirts whose description says "pair with
-  jeans"). A search only counts as having results when at least one result
-  has a search word (singular or plural) in its title, product type, tags,
-  handle or SKU; otherwise callers show the no-results state.
+  Outputs the comma-separated positions (0-based, in Shopify's ranking order)
+  of the search results that really match the search terms, or nothing when
+  none do. Shopify's semantic search pads every query with loosely related
+  products ("polo" returned nearly the whole catalogue), so a result only
+  counts when every search word (singular or plural) is in its title, short
+  title, product type, standard colour, tags, handle or SKU. Descriptions are
+  left out on purpose: styling copy like "pair with chinos" made every
+  product match "chino".
+
+  Scans the first 250 results (the most paginate allows in one page), so
+  callers page through the filtered positions themselves instead of
+  paginating search.results.
 
   @example
-  {%- capture search_relevant -%}{%- render 'search-relevant' -%}{%- endcapture -%}
+  {%- capture search_relevant_positions -%}{%- render 'search-relevant' -%}{%- endcapture -%}
+  {%- assign search_relevant_positions = search_relevant_positions | strip | split: ',' -%}
 {% enddoc %}
 
 {%- liquid
-  assign relevant = true
-  if search.performed and search.results_count > 0
-    assign stems = ''
-    assign words = search.terms | downcase | split: ' '
-    for word in words
-      assign stem = word | strip
-      if stem.size < 3
-        continue
-      endif
-      assign last_char = stem | slice: -1
-      if last_char == 's' and stem.size > 3
-        assign stem = stem | remove_last: 's'
-      endif
-      assign stems = stems | append: stem | append: '|'
-    endfor
-    assign stems = stems | split: '|'
+  assign search_stems = ''
+  assign search_stop_words = 'and,for,the,with'
+  assign search_words = search.terms | downcase | replace: '&amp;', ' ' | split: ' '
+  for search_word in search_words
+    assign search_stem = search_word | strip
+    if search_stem.size < 3
+      continue
+    endif
+    assign search_stop_word_check = ',' | append: search_stop_words | append: ','
+    assign search_stem_check = ',' | append: search_stem | append: ','
+    if search_stop_word_check contains search_stem_check
+      continue
+    endif
+    assign search_last_char = search_stem | slice: -1
+    if search_last_char == 's' and search_stem.size > 3
+      assign search_stem = search_stem | remove_last: 's'
+    endif
+    assign search_stems = search_stems | append: search_stem | append: '|'
+  endfor
+  assign search_stems = search_stems | split: '|'
+-%}
 
-    if stems.size > 0
-      assign relevant = false
-      for result in search.results limit: 50
-        capture haystack
+{%- if search.performed and search.results_count > 0 -%}
+  {%- paginate search.results by 250 -%}
+    {%- liquid
+      assign search_relevant_positions = ''
+      for result in search.results
+        if result.object_type != 'product'
+          continue
+        endif
+
+        capture search_haystack
           echo result.title | append: ' ' | append: result.type | append: ' ' | append: result.handle | append: ' '
+          echo result.metafields.custom.short_title | append: ' ' | append: result.metafields.custom.standard_colour | append: ' '
           echo result.tags | join: ' '
           for variant in result.variants
             echo ' ' | append: variant.sku
           endfor
         endcapture
-        assign haystack = haystack | downcase
-        for search_stem in stems
-          if haystack contains search_stem
-            assign relevant = true
+        assign search_haystack = search_haystack | downcase
+        assign search_haystack_compact = search_haystack | remove: '-'
+        assign search_haystack = search_haystack | append: ' ' | append: search_haystack_compact
+
+        assign search_result_matches = true
+        for search_stem in search_stems
+          unless search_haystack contains search_stem
+            assign search_result_matches = false
             break
-          endif
+          endunless
         endfor
-        if relevant
-          break
+
+        if search_result_matches
+          assign search_relevant_positions = search_relevant_positions | append: forloop.index0 | append: ','
         endif
       endfor
-    endif
-  endif
-  echo relevant
--%}
+      echo search_relevant_positions
+    -%}
+  {%- endpaginate -%}
+{%- endif -%}
