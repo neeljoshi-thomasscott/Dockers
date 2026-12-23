@@ -137,7 +137,6 @@
     },
     "banner_3": {
       "type": "collection-banner",
-      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/shop-women-image-1-desktop.png",
         "mobile_image": "shopify://shop_images/shop-women-image-1-mobile.png",
@@ -200,7 +199,6 @@
         "card_3",
         "card_4"
       ],
-      "disabled": true,
       "settings": {
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
