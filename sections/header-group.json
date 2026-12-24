@@ -130,6 +130,17 @@
             "banner_url": "shopify://collections/women-t-shirts",
             "banner_cta_pos": "bottom-left"
           }
+        },
+        "nav_banner_iX7kNg": {
+          "type": "nav-banner",
+          "settings": {
+            "banner_tab": "Women",
+            "banner_cat": "Women Trousers",
+            "banner_img": "shopify://shop_images/Trouser.webp",
+            "banner_text": "New Arrivals",
+            "banner_url": "shopify://collections/women-trousers",
+            "banner_cta_pos": "bottom-left"
+          }
         }
       },
       "block_order": [
@@ -142,7 +153,8 @@
         "nav_tab_AX84xp",
         "nav_banner_CHeyGm",
         "nav_banner_axcTEM",
-        "nav_banner_Tqhqxz"
+        "nav_banner_Tqhqxz",
+        "nav_banner_iX7kNg"
       ],
       "settings": {
         "header_main_menu": "main-menu",
