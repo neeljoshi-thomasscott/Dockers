@@ -108,6 +108,28 @@
             "banner_url": "shopify://collections/women",
             "banner_cta_pos": "bottom-left"
           }
+        },
+        "nav_banner_axcTEM": {
+          "type": "nav-banner",
+          "settings": {
+            "banner_tab": "Women",
+            "banner_cat": "Women Shirts",
+            "banner_img": "shopify://shop_images/Shirt.webp",
+            "banner_text": "New Arrivals",
+            "banner_url": "shopify://collections/women-shirts",
+            "banner_cta_pos": "bottom-left"
+          }
+        },
+        "nav_banner_Tqhqxz": {
+          "type": "nav-banner",
+          "settings": {
+            "banner_tab": "Women",
+            "banner_cat": "Women T-Shirts",
+            "banner_img": "shopify://shop_images/Tshirt.webp",
+            "banner_text": "New Arrivals",
+            "banner_url": "shopify://collections/women-t-shirts",
+            "banner_cta_pos": "bottom-left"
+          }
         }
       },
       "block_order": [
@@ -118,7 +140,9 @@
         "nav-banner-men-trousers",
         "nav-banner-men-plus-size",
         "nav_tab_AX84xp",
-        "nav_banner_CHeyGm"
+        "nav_banner_CHeyGm",
+        "nav_banner_axcTEM",
+        "nav_banner_Tqhqxz"
       ],
       "settings": {
         "header_main_menu": "main-menu",
