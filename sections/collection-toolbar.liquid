@@ -71,6 +71,9 @@
   assign is_pill_nav_leaf = false
   unless is_search_template
     assign pill_nav_menu_handle = section.settings.pill_nav_menu | default: 'men-categories'
+    assign pill_nav_menu_handle_women = section.settings.pill_nav_menu_women | default: 'women-categories'
+    assign pill_nav_menu_handles = pill_nav_menu_handle | append: ',' | append: pill_nav_menu_handle_women | split: ','
+    for pill_nav_menu_handle in pill_nav_menu_handles
     for nav_link in linklists[pill_nav_menu_handle].links
       if nav_link.type == 'collection_link' and nav_link.object.id == collection.id
         if nav_link.links.size > 0
@@ -91,6 +94,10 @@
       if pill_nav_link or is_pill_nav_leaf
         break
       endif
+    endfor
+    if pill_nav_link or is_pill_nav_leaf
+      break
+    endif
     endfor
   endunless
 
@@ -303,6 +310,12 @@
       "id": "pill_nav_menu",
       "label": "Pill Nav Menu",
       "info": "Collections with sub-items in this menu show them as pills; sub-items show no pills. Defaults to men-categories."
+    },
+    {
+      "type": "link_list",
+      "id": "pill_nav_menu_women",
+      "label": "Pill Nav Menu (Women)",
+      "info": "Same as above, for Women. Defaults to women-categories."
     },
     {
       "type": "header",
