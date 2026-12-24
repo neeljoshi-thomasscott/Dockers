@@ -12,8 +12,8 @@
     "banner_1": {
       "type": "collection-banner",
       "settings": {
-        "image": "shopify://shop_images/Main_banner-shop-all-desktop.webp",
-        "mobile_image": "shopify://shop_images/Main_banner-shop-all-mobile.webp",
+        "image": "shopify://shop_images/shopall-banner-desktop-dockers.webp",
+        "mobile_image": "shopify://shop_images/shopall-banner-mobile-dockers.webp",
         "image_alt": "",
         "cta_position": "middle-left",
         "cta_label": "Shop All",
